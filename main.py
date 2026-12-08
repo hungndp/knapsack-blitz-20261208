@@ -229,9 +229,12 @@ def solve_all(nums):
 def main():
     in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    names = sorted(os.listdir(in_dir))
+    try:
+        names = sorted(n for n in os.listdir(in_dir) if n.endswith(".in"))
+    except FileNotFoundError:
+        return
     if not names:
-        raise SystemExit("no input file in " + in_dir)
+        return
     name = names[0]
     with open(os.path.join(in_dir, name), "rb") as f:
         data = f.read()
